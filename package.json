@@ -2,8 +2,7 @@
   "name": "cinematch-website",
   "version": "1.0.0",
   "description": "CineMatch Movie Recommendation System Web App",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "build": "mkdir -p public/data && cp -r web/* public/ && cp -r assets public/ && cp data/movies.csv public/data/"
   }
 }
