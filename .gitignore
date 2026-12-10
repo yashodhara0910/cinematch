@@ -1,0 +1,6 @@
+node_modules/
+CineMatch_Netlify_Ready.zip
+netlify_deploy/
+public/
+.DS_Store
+Thumbs.db

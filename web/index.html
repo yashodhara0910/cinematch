@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Smart Movie Recommendation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="mode-landing">
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="CineMatch Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="url(#cmBrandGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+            <path d="M12.5 10.2C12.5 9.63 13.13 9.28 13.62 9.58L22.1 14.88C22.56 15.17 22.56 15.83 22.1 16.12L13.62 21.42C13.13 21.72 12.5 21.37 12.5 20.8V10.2Z" fill="#FFFFFF"/>
+            <defs>
+              <linearGradient id="cmBrandGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2A2D35"/>
+                <stop offset="1" stop-color="#141519"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">Cine<span>Match</span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-view="landing" type="button">Overview</button>
+        <button class="nav-link" data-view="home" type="button">Home</button>
+        <button class="nav-link" data-view="explore" type="button">Explore</button>
+        <button class="nav-link" data-view="recommendations" type="button">For You</button>
+        <button class="nav-link" data-view="watchlist" type="button">Library</button>
+        <button class="nav-link" data-view="profile" type="button">Profile</button>
+      </nav>
+
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="globalSearch" type="search" placeholder="Search movies, genres, keywords... (/)" autocomplete="off" />
+        <div class="search-dropdown" id="searchDropdown" hidden></div>
+      </div>
+
+      <div class="nav-auth" id="navAuth">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- LANDING PAGE VIEW (BookIt-Style Full-Bleed Scroll-Driven Showcase) -->
+    <section id="view-landing" class="view active">
+      <div class="landing-topbar">
+        <button class="brand" id="landingBrandBtn" type="button" aria-label="CineMatch Showcase">
+          <span class="landing-wordmark">cine<span class="landing-badge-it">match</span></span>
+        </button>
+        <button class="landing-login-pill" id="landingTopLoginBtn" type="button">Login</button>
+      </div>
+
+      <div class="cinema-scroll-track" id="cinemaScrollTrack">
+        <div class="cinema-sticky-stage" id="cinemaStickyStage">
+          <canvas id="landingCanvas" class="cinema-canvas"></canvas>
+          <div class="cinema-vignette"></div>
+
+          <!-- Slide 01 -->
+          <div class="cinema-slide active" data-slide="0">
+            <span class="mono-eyebrow">01 / AI MOVIE DISCOVERY</span>
+            <h1 class="editorial-title"><span class="amber-accent">CineMatch.</span><br />Cinema, Reimagined.</h1>
+            <p class="editorial-sub">
+              55+ curated Global &amp; Indian films matched in real time by TF-IDF &amp; Cosine Similarity. Zero guesswork. Instant picks.
+            </p>
+            <div class="landing-ctas">
+              <button class="btn-amber-pill" id="landingStartBtn" type="button">START EXPLORING →</button>
+            </div>
+          </div>
+
+          <!-- Slide 02 -->
+          <div class="cinema-slide slide-right" data-slide="1">
+            <span class="mono-eyebrow">02 / MOVIE DNA MIXER</span>
+            <h2 class="editorial-title"><span class="amber-accent">Zero Guesswork.</span><br />Hybrid DNA Picks.</h2>
+            <p class="editorial-sub">
+              Blend any two films — like <em>Inception</em> + <em>Andhadhun</em> or <em>RRR</em> + <em>Interstellar</em> — to uncover unexpected matches.
+            </p>
+            <div class="landing-ctas">
+              <button class="btn-amber-pill" id="landingStartBtn2" type="button">LOGIN TO MIX →</button>
+            </div>
+          </div>
+
+          <!-- Slide 03 -->
+          <div class="cinema-slide" data-slide="2">
+            <span class="mono-eyebrow">03 / INDIAN &amp; GLOBAL SPOTLIGHT</span>
+            <h2 class="editorial-title"><span class="amber-accent">Mood Matched.</span><br />Watchlist &amp; Export.</h2>
+            <p class="editorial-sub">
+              From <em>12th Fail</em> and <em>Kantara</em> to <em>The Dark Knight</em> — pick your mood tonight and build your personal library.
+            </p>
+            <div class="landing-ctas">
+              <button class="btn-amber-pill" id="landingStartBtn3" type="button">LOGIN →</button>
+            </div>
+          </div>
+
+          <!-- Bottom Editorial Metadata + Subtle Scrubber -->
+          <div class="editorial-bottom-left">TF-IDF ENGINE • 55+ FILMS</div>
+          <div class="editorial-bottom-right">SCROLL ↓</div>
+
+          <div class="cinema-hud">
+            <button class="cinema-play-btn" id="cinemaPlayBtn" type="button" title="Toggle Auto-Motion">⏸</button>
+            <div class="cinema-scrubber-wrap">
+              <input id="cinemaScrubber" type="range" min="0" max="90" value="0" aria-label="Slide cinema frames" />
+            </div>
+            <span class="cinema-frame-counter" id="cinemaFrameCounter">01 / 91</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Footer Callout -->
+      <div class="landing-bottom-cta">
+        <span class="landing-wordmark big">cine<span class="landing-badge-it">match</span></span>
+        <span class="mono-eyebrow">PORTAL ACCESS</span>
+        <h2 class="editorial-title small">Ready to <span class="amber-accent">Discover?</span></h2>
+        <p class="editorial-sub centered">Sign in to unlock your personalized TF-IDF recommendations, Movie DNA Mixer, and watchlist.</p>
+        <button class="btn-amber-pill" id="landingBottomLoginBtn" type="button">LOGIN →</button>
+      </div>
+    </section>
+
+    <!-- DEDICATED 50/50 SPLIT-SCREEN LOGIN PAGE (BookIt-Style) -->
+    <section id="view-login" class="view">
+      <div class="split-auth-shell">
+        <!-- Left Dark Showcase Panel -->
+        <div class="split-auth-left">
+          <div class="split-auth-bg"></div>
+          <div class="split-auth-scrim"></div>
+          <div class="split-auth-top">
+            <span class="landing-wordmark">cine<span class="landing-badge-it">match</span></span>
+            <button class="back-showcase-pill" id="backToShowcaseBtn" type="button">← Back to Showcase</button>
+          </div>
+          <div class="split-auth-bottom">
+            <span class="mono-eyebrow">CINEMATCH • TF-IDF ENGINE</span>
+            <h2>Discover cinema tailored to your exact taste.</h2>
+            <p>55+ Global &amp; Indian films, Movie DNA Mixer, and instant mood-matched recommendations.</p>
+          </div>
+        </div>
+
+        <!-- Right Warm Off-White Auth Panel -->
+        <div class="split-auth-right">
+          <div class="split-auth-card">
+            <span class="mono-eyebrow dark">PORTAL ACCESS</span>
+            <h2 class="split-auth-heading">Sign in to <span class="landing-wordmark dark-text">cine<span class="landing-badge-it">match</span></span></h2>
+
+            <div class="split-role-tabs">
+              <button class="split-role-tab active" data-split-tab="login" type="button">Sign In</button>
+              <button class="split-role-tab" data-split-tab="register" type="button">Create Account</button>
+            </div>
+
+            <button class="btn-demo-light" id="splitDemoBtn" type="button">
+              <span>🎬</span> Continue with Demo Account (demo / demo1234)
+            </button>
+
+            <div class="split-divider"><span>OR CONTINUE WITH EMAIL</span></div>
+
+            <form id="splitLoginForm" class="split-form">
+              <div class="split-field">
+                <label for="splitLoginId">USERNAME OR EMAIL</label>
+                <input id="splitLoginId" type="text" required placeholder="you@gmail.com or demo" />
+              </div>
+              <div class="split-field">
+                <label for="splitLoginPass">PASSWORD</label>
+                <input id="splitLoginPass" type="password" required placeholder="••••••••" />
+              </div>
+              <div class="form-error" id="splitLoginError"></div>
+              <button class="btn-dark-submit" type="submit">Continue to CineMatch →</button>
+            </form>
+
+            <form id="splitRegisterForm" class="split-form" style="display:none;">
+              <div class="split-field">
+                <label for="splitRegUser">USERNAME</label>
+                <input id="splitRegUser" type="text" required minlength="3" placeholder="moviefan_26" />
+              </div>
+              <div class="split-field">
+                <label for="splitRegEmail">EMAIL ADDRESS</label>
+                <input id="splitRegEmail" type="email" required placeholder="you@gmail.com" />
+              </div>
+              <div class="split-field">
+                <label for="splitRegPass">PASSWORD</label>
+                <input id="splitRegPass" type="password" required minlength="4" placeholder="At least 4 characters" />
+              </div>
+              <div class="form-error" id="splitRegisterError"></div>
+              <button class="btn-dark-submit" type="submit">Create Account &amp; Enter →</button>
+            </form>
+
+            <button class="split-guest-link" id="splitGuestBtn" type="button">Or browse catalog as Guest →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view">
+      <div class="hero-banner cinematic-hero" id="heroBanner">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-top-meta">
+            <span class="hero-badge" id="heroBadge">FEATURED SPOTLIGHT • TF-IDF ENGINE</span>
+            <span class="hero-meta-line" id="heroMetaLine"></span>
+          </div>
+          <h1 id="heroTitle">Discover Movies Tailored to Your Taste</h1>
+          <p id="heroSubtitle">
+            Explore <span id="heroCatalogCount">55</span> curated films, rate your favorites, build your watchlist, and get instant personalized recommendations powered by content-based filtering.
+          </p>
+          <div class="hero-actions" id="heroActions">
+            <button class="btn btn-primary" id="heroExploreBtn" type="button">Explore Catalog</button>
+            <button class="btn btn-surprise" id="heroSurpriseBtn" type="button">🎲 Surprise Me</button>
+            <button class="btn btn-secondary" id="heroDemoBtn" type="button">Try Demo Account</button>
+          </div>
+          <div class="hero-dots" id="heroDots"></div>
+        </div>
+        <div class="hero-visual" id="heroVisual">
+          <!-- Featured poster showcase populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Mood & Vibe Matcher -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>What's Your Mood Tonight?</h2>
+            <p class="section-sub">Pick a vibe and let CineMatch curate an instant mood-matched lineup</p>
+          </div>
+          <button class="link-btn" data-jump="recommendations" type="button">🧬 Open Movie DNA Mixer →</button>
+        </div>
+        <div class="mood-grid" id="moodGrid"></div>
+        <div class="mood-results-wrap" id="moodResultsWrap" hidden>
+          <div class="mood-results-head">
+            <span id="moodResultsTitle"></span>
+            <button class="btn btn-ghost btn-sm" id="closeMoodBtn" type="button">Clear Mood</button>
+          </div>
+          <div class="movie-row" id="moodResultsRow"></div>
+        </div>
+      </div>
+
+      <!-- Browse By Genre -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Browse By Genre</h2>
+            <p class="section-sub">Jump straight into your favorite mood</p>
+          </div>
+        </div>
+        <div class="genre-pills" id="homeGenrePills"></div>
+      </div>
+
+      <!-- Recommended For You -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Recommended For You</h2>
+            <p class="section-sub" id="recSectionSub">Personalized hybrid picks based on your profile</p>
+          </div>
+          <button class="link-btn" data-jump="recommendations" type="button">Customize Picks →</button>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" aria-label="Scroll left">‹</button>
+          <div class="movie-row" id="homeRecommendedRow"></div>
+          <button class="carousel-btn next" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <!-- Indian Cinema Spotlight -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Indian Cinema Spotlight <span class="spotlight-badge">Bollywood &amp; Regional</span></h2>
+            <p class="section-sub">Acclaimed Indian films from timeless classics to modern blockbusters</p>
+          </div>
+          <button class="link-btn" id="seeIndianBtn" type="button">See All Indian Films →</button>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" aria-label="Scroll left">‹</button>
+          <div class="movie-row" id="homeIndianRow"></div>
+          <button class="carousel-btn next" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <!-- Popular Movies -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Popular Movies</h2>
+            <p class="section-sub">Trending and audience favorites</p>
+          </div>
+          <button class="link-btn" data-jump="explore" type="button">See All →</button>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" aria-label="Scroll left">‹</button>
+          <div class="movie-row" id="homePopularRow"></div>
+          <button class="carousel-btn next" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <!-- Top Rated Movies -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Top 10 Highest Rated</h2>
+            <p class="section-sub">Highest IMDb rated classics and modern masterpieces</p>
+          </div>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" aria-label="Scroll left">‹</button>
+          <div class="movie-row top-ten-row" id="homeTopRatedRow"></div>
+          <button class="carousel-btn next" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <!-- Recently Added -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Recently Added</h2>
+            <p class="section-sub">Fresh arrivals in the CineMatch catalog</p>
+          </div>
+        </div>
+        <div class="carousel-wrap">
+          <button class="carousel-btn prev" type="button" aria-label="Scroll left">‹</button>
+          <div class="movie-row" id="homeRecentRow"></div>
+          <button class="carousel-btn next" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE VIEW -->
+    <section id="view-explore" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Explore Movies</h1>
+          <p class="section-sub">Search, filter by genre or year, and sort the full catalog</p>
+        </div>
+        <span class="count-pill" id="exploreCount">0 movies</span>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group grow">
+          <label for="exploreQuery">Search</label>
+          <input id="exploreQuery" type="text" placeholder="Title, genre, or keyword..." />
+        </div>
+        <div class="filter-group">
+          <label for="exploreGenre">Genre</label>
+          <select id="exploreGenre"></select>
+        </div>
+        <div class="filter-group">
+          <label for="exploreYear">Year</label>
+          <select id="exploreYear"></select>
+        </div>
+        <div class="filter-group">
+          <label for="exploreSort">Sort By</label>
+          <select id="exploreSort">
+            <option value="Popularity">Popularity</option>
+            <option value="Rating">Rating</option>
+            <option value="Newest">Newest</option>
+            <option value="Title (A-Z)">Title (A-Z)</option>
+          </select>
+        </div>
+        <div class="filter-group btn-align">
+          <button class="btn btn-ghost" id="exploreResetBtn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="movie-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- RECOMMENDATIONS VIEW -->
+    <section id="view-recommendations" class="view">
+      <div class="page-header">
+        <div>
+          <h1>For You</h1>
+          <p class="section-sub">Movie DNA Mixer, TF-IDF recommendations &amp; interactive genre discovery</p>
+        </div>
+      </div>
+
+      <!-- Movie DNA Mixer -->
+      <div class="panel-card dna-panel">
+        <div class="panel-head">
+          <div>
+            <h2>🧬 Movie DNA Mixer <span class="spotlight-badge">Unique Hybrid Engine</span></h2>
+            <p class="section-sub">Pick any two movies and blend their TF-IDF content DNA to discover unexpected hybrid matches</p>
+          </div>
+        </div>
+        <div class="dna-controls">
+          <div class="filter-group grow">
+            <label for="dnaMovieA">First Movie</label>
+            <select id="dnaMovieA"></select>
+          </div>
+          <div class="dna-balance-wrap">
+            <label for="dnaWeight">Blend Balance: <strong id="dnaBalanceLabel">50% / 50%</strong></label>
+            <input id="dnaWeight" type="range" min="10" max="90" step="10" value="50" />
+          </div>
+          <div class="filter-group grow">
+            <label for="dnaMovieB">Second Movie</label>
+            <select id="dnaMovieB"></select>
+          </div>
+          <div class="filter-group btn-align">
+            <button class="btn btn-surprise" id="runDnaBlendBtn" type="button">🧬 Mix Movie DNA</button>
+          </div>
+        </div>
+        <div id="dnaResultsBlock" class="dna-results-block" hidden>
+          <div class="movie-grid" id="dnaResultsGrid"></div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-head">
+          <div>
+            <h2>Interactive Genre Picker</h2>
+            <p class="section-sub">Select one or more genres and a minimum IMDb rating to discover tailored matches</p>
+          </div>
+          <div class="rating-filter">
+            <label for="minRatingRange">Min IMDb: <strong id="minRatingLabel">7.0</strong>★</label>
+            <input id="minRatingRange" type="range" min="0" max="9.5" step="0.5" value="7.0" />
+          </div>
+        </div>
+        <div class="genre-pills selectable" id="pickerGenres"></div>
+        <div class="picker-actions">
+          <button class="btn btn-primary" id="runGenrePickerBtn" type="button">Find Matching Movies</button>
+          <button class="btn btn-ghost" id="clearGenrePickerBtn" type="button">Clear Selection</button>
+        </div>
+      </div>
+
+      <div class="section-block" id="genrePickerResultsBlock" style="display:none;">
+        <div class="section-header">
+          <div>
+            <h2>Genre Matches</h2>
+            <p class="section-sub" id="genrePickerSub"></p>
+          </div>
+        </div>
+        <div class="movie-grid" id="genrePickerGrid"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Your Personalized TF-IDF Picks</h2>
+            <p class="section-sub">Weighted by your ratings (≥ 3.5★), favourites, watchlist, and preferred genres</p>
+          </div>
+        </div>
+        <div class="movie-grid" id="personalRecGrid"></div>
+      </div>
+    </section>
+
+    <!-- WATCHLIST & LIBRARY VIEW -->
+    <section id="view-watchlist" class="view">
+      <div class="page-header">
+        <div>
+          <h1>My Library</h1>
+          <p class="section-sub">Your saved Watchlist, Favourites, and Rated Movies</p>
+        </div>
+        <button class="btn btn-soft" id="exportLibraryBtn" type="button">⬇ Export CSV</button>
+      </div>
+
+      <div class="sub-tabs" id="libraryTabs">
+        <button class="sub-tab active" data-tab="watchlist" type="button">Watchlist (<span id="countWatchlist">0</span>)</button>
+        <button class="sub-tab" data-tab="favourites" type="button">Favourites (<span id="countFavourites">0</span>)</button>
+        <button class="sub-tab" data-tab="rated" type="button">Rated (<span id="countRated">0</span>)</button>
+      </div>
+
+      <div id="libraryContent"></div>
+    </section>
+
+    <!-- PROFILE VIEW -->
+    <section id="view-profile" class="view">
+      <div class="page-header">
+        <div>
+          <h1>Profile &amp; Preferences</h1>
+          <p class="section-sub">Manage your account details and preferred genres</p>
+        </div>
+      </div>
+      <div id="profileContent"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>CineMatch</strong> • TF-IDF &amp; Cosine Similarity Movie Recommendation Engine
+      </div>
+      <div class="footer-links">
+        <button class="footer-link" data-jump="home" type="button">Home</button>
+        <button class="footer-link" data-jump="explore" type="button">Explore</button>
+        <button class="footer-link" data-jump="recommendations" type="button">For You</button>
+        <button class="footer-link" id="footerSurpriseBtn" type="button">Surprise Me</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Movie Detail Modal -->
+  <div class="modal-backdrop" id="movieModal" aria-hidden="true">
+    <div class="modal-card movie-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeMovieModal" type="button" aria-label="Close modal">✕</button>
+      <div id="movieModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-card auth-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeAuthModal" type="button" aria-label="Close modal">✕</button>
+      <div class="auth-header">
+        <div class="auth-logo-wrap" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="8.5" fill="#1E2026" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            <path d="M12.5 10.2C12.5 9.63 13.13 9.28 13.62 9.58L22.1 14.88C22.56 15.17 22.56 15.83 22.1 16.12L13.62 21.42C13.13 21.72 12.5 21.37 12.5 20.8V10.2Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <h2>Welcome to CineMatch</h2>
+        <p>Sign in to save your watchlist, ratings, and personalized AI picks.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login" type="button">Sign In</button>
+        <button class="auth-tab" data-auth-tab="register" type="button">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-field">
+          <label for="loginIdentifier">Username or Email</label>
+          <input id="loginIdentifier" type="text" required placeholder="demo or demo@cinematch.local" />
+        </div>
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" />
+        </div>
+        <div class="form-error" id="loginError"></div>
+        <button class="btn btn-primary full-width" type="submit">Sign In</button>
+        <button class="btn btn-soft full-width" id="fillDemoBtn" type="button">Use Demo Account (demo / demo1234)</button>
+      </form>
+
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <div class="form-field">
+          <label for="regUsername">Username</label>
+          <input id="regUsername" type="text" required minlength="3" placeholder="moviefan_26" />
+        </div>
+        <div class="form-field">
+          <label for="regEmail">Email</label>
+          <input id="regEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="regPassword">Password</label>
+          <input id="regPassword" type="password" required minlength="4" placeholder="At least 4 characters" />
+        </div>
+        <div class="form-field">
+          <label>Preferred Genres (optional)</label>
+          <div class="genre-pills compact selectable" id="regGenrePills"></div>
+        </div>
+        <div class="form-error" id="registerError"></div>
+        <button class="btn btn-primary full-width" type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

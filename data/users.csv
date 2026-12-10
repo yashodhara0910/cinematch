@@ -1,0 +1,2 @@
+user_id,username,email,password_hash,preferred_genres,created_at
+1,demo,demo@cinematch.local,0ead2060b65992dca4769af601a1b3a35ef38cfad2c2c465bb160ea764157c5d,Sci-Fi|Action|Animation,2026-12-01

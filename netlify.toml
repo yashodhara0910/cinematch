@@ -1,0 +1,8 @@
+[build]
+  command = "mkdir -p public/data && cp -r web/* public/ && cp -r assets public/ && cp data/movies.csv public/data/"
+  publish = "public"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
