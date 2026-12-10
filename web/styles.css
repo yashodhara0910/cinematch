@@ -2177,7 +2177,7 @@ body.mode-landing .cinema-slide.slide-right .landing-ctas {
 .editorial-bottom-left,
 .editorial-bottom-right {
   position: absolute;
-  bottom: 74px;
+  bottom: 28px;
   z-index: 3;
   font-family: "JetBrains Mono", monospace;
   font-size: 0.74rem;
@@ -2204,15 +2204,17 @@ body.mode-landing .cinema-hud {
 }
 
 .landing-bottom-cta {
-  padding: 96px 24px;
+  min-height: 100vh;
+  padding: 64px 24px;
   text-align: center;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(245, 158, 11, 0.14), transparent 70%),
     #0b0c10;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 /* 50/50 Split-Screen Login Page */
